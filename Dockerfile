@@ -10,14 +10,14 @@ RUN apk add --no-cache \
     rubberband \
     curl
 
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10
 
 # Stage 2: Build
 FROM dependencies AS build
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --prod false
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm build
